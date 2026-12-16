@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b2a41;
+  --color-crimson: #8c1c2b;
+  --color-gold: #c9a227;
+  --color-mist: #eff2f7;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+h1, h2, h3 { line-height: 1.25; }
+
+@layer components {
+  .btn { @apply inline-block rounded-md px-4 py-2 text-center font-semibold cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply bg-crimson text-white hover:bg-red-900; }
+  .btn-outline { @apply border border-ink text-ink hover:bg-ink hover:text-white; }
+  .input { @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:outline-2 focus:outline-crimson; }
+  .card { @apply rounded-lg bg-white border border-slate-200 p-5 shadow-sm; }
+}
